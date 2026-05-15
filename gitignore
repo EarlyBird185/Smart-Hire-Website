@@ -1,0 +1,55 @@
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Editor directories and files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.sublime-project
+*.sublime-workspace
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Environment variables — NEVER commit API keys
+.env
+.env.local
+.env.production
+.env.*
+
+# Dependencies (if you ever add npm)
+node_modules/
+package-lock.json
+yarn.lock
+
+# Build output
+dist/
+build/
+.cache/
+
+# Netlify
+.netlify/
+
+# Uploaded user files (sensitive)
+uploads/
+*.pdf
+*.docx
+*.doc
+
+# Temp files
+*.tmp
+*.temp
+*~

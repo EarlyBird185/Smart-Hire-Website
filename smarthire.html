@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartHire — Intelligent Career Matching</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F5F3EE;
+  --bg2: #EDE9E0;
+  --surface: #FFFFFF;
+  --surface2: #FAF8F4;
+  --border: #DDD8CE;
+  --text: #1C1A17;
+  --text2: #5C5850;
+  --text3: #9A9388;
+  --accent: #2A6049;
+  --accent2: #3D8B6B;
+  --accent-light: #E8F4EE;
+  --gold: #B8860B;
+  --gold-light: #FFF8E7;
+  --danger: #C0392B;
+  --warn: #E67E22;
+  --shadow: 0 2px 12px rgba(28,26,23,0.08);
+  --shadow-lg: 0 8px 40px rgba(28,26,23,0.12);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(245,243,238,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-brand {
+  display: flex; align-items: center; gap: 10px;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem; font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+}
+.nav-brand .dot { color: var(--gold); }
+.nav-links { display: flex; gap: 2rem; align-items: center; }
+.nav-links a {
+  font-size: 0.875rem; font-weight: 500;
+  color: var(--text2); text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--accent); }
+.nav-badge {
+  background: var(--accent); color: #fff;
+  font-size: 0.75rem; font-weight: 600;
+  padding: 4px 14px; border-radius: 20px;
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 100px 2rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(42,96,73,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem; font-weight: 500;
+  color: var(--accent2);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 1.2rem;
+  opacity: 0; animation: fadeUp 0.6s 0.2s forwards;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.6rem, 6vw, 4.2rem);
+  font-weight: 700; line-height: 1.15;
+  color: var(--text);
+  max-width: 800px;
+  margin-bottom: 1.4rem;
+  opacity: 0; animation: fadeUp 0.6s 0.35s forwards;
+}
+.hero h1 em { color: var(--accent); font-style: normal; }
+.hero p {
+  font-size: 1.1rem; color: var(--text2); max-width: 520px;
+  line-height: 1.7; margin-bottom: 2.4rem;
+  opacity: 0; animation: fadeUp 0.6s 0.5s forwards;
+}
+.hero-cta {
+  display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+  opacity: 0; animation: fadeUp 0.6s 0.65s forwards;
+}
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 28px; border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem; font-weight: 600;
+  cursor: pointer; border: none;
+  transition: all 0.2s; text-decoration: none;
+}
+.btn-primary {
+  background: var(--accent); color: #fff;
+  box-shadow: 0 4px 16px rgba(42,96,73,0.3);
+}
+.btn-primary:hover {
+  background: var(--accent2);
+  box-shadow: 0 6px 20px rgba(42,96,73,0.4);
+  transform: translateY(-1px);
+}
+.btn-secondary {
+  background: var(--surface); color: var(--text);
+  border: 1.5px solid var(--border);
+}
+.btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+.btn-ghost { background: transparent; color: var(--accent); padding: 10px 20px; }
+.btn-ghost:hover { background: var(--accent-light); }
+.btn-sm { padding: 8px 18px; font-size: 0.825rem; }
+.btn-danger { background: #fee; color: var(--danger); border: 1.5px solid #fcc; }
+.btn-danger:hover { background: var(--danger); color: #fff; }
+
+/* ── TRUST BAR ── */
+.trust-bar {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 1.2rem 2rem;
+  display: flex; align-items: center; justify-content: center; gap: 3rem;
+  flex-wrap: wrap;
+}
+.trust-item {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 0.82rem; color: var(--text2); font-weight: 500;
+}
+.trust-item svg { color: var(--accent); }
+
+/* ── STEPPER / WIZARD ── */
+.wizard-section {
+  max-width: 860px; margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+.section-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem; font-weight: 500;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--text3); margin-bottom: 0.5rem;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem; font-weight: 700;
+  color: var(--text); margin-bottom: 0.5rem;
+}
+.section-sub { color: var(--text2); font-size: 0.95rem; line-height: 1.6; margin-bottom: 2rem; }
+
+/* Progress */
+.progress-track {
+  display: flex; align-items: center; margin-bottom: 2.5rem;
+  position: relative;
+}
+.progress-track::before {
+  content: '';
+  position: absolute; top: 20px; left: 20px; right: 20px; height: 2px;
+  background: var(--border); z-index: 0;
+}
+.progress-fill {
+  position: absolute; top: 20px; left: 20px; height: 2px;
+  background: var(--accent); z-index: 1;
+  transition: width 0.5s ease;
+}
+.step-node {
+  display: flex; flex-direction: column; align-items: center;
+  flex: 1; position: relative; z-index: 2;
+}
+.step-circle {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg2); border: 2px solid var(--border);
+  font-size: 0.8rem; font-weight: 700; color: var(--text3);
+  transition: all 0.3s;
+}
+.step-node.active .step-circle {
+  background: var(--accent); border-color: var(--accent); color: #fff;
+  box-shadow: 0 0 0 4px rgba(42,96,73,0.15);
+}
+.step-node.done .step-circle {
+  background: var(--accent-light); border-color: var(--accent); color: var(--accent);
+}
+.step-label {
+  font-size: 0.7rem; font-weight: 500; color: var(--text3);
+  margin-top: 6px; text-align: center; max-width: 70px;
+}
+.step-node.active .step-label { color: var(--accent); }
+
+/* Card */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+}
+.card-header {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 1.5rem; padding-bottom: 1.2rem;
+  border-bottom: 1px solid var(--border);
+}
+.card-icon {
+  width: 44px; height: 44px; border-radius: 10px;
+  background: var(--accent-light);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--accent); flex-shrink: 0;
+}
+.card-title { font-size: 1.1rem; font-weight: 600; color: var(--text); }
+.card-subtitle { font-size: 0.82rem; color: var(--text3); margin-top: 2px; }
+
+/* Form */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media(max-width:600px){ .form-grid { grid-template-columns: 1fr; } }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group.full { grid-column: 1 / -1; }
+label { font-size: 0.82rem; font-weight: 600; color: var(--text2); }
+input, select, textarea {
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem; color: var(--text);
+  background: var(--bg); transition: border-color 0.2s;
+  outline: none;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--accent); background: #fff; }
+textarea { resize: vertical; min-height: 80px; }
+.input-hint { font-size: 0.75rem; color: var(--text3); }
+
+/* Upload zone */
+.upload-zone {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--bg);
+  position: relative;
+}
+.upload-zone:hover, .upload-zone.drag { border-color: var(--accent); background: var(--accent-light); }
+.upload-zone input[type=file] {
+  position: absolute; inset: 0; opacity: 0; cursor: pointer;
+  width: 100%; height: 100%;
+}
+.upload-icon { color: var(--accent); margin-bottom: 10px; }
+.upload-zone p { font-size: 0.88rem; color: var(--text2); }
+.upload-zone strong { color: var(--accent); }
+.upload-done {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--accent-light); border: 1.5px solid var(--accent);
+  border-radius: var(--radius-sm); padding: 12px 16px;
+  font-size: 0.88rem; color: var(--accent); font-weight: 500;
+  margin-top: 10px;
+}
+
+/* ── PANELS (pages) ── */
+.page { display: none; }
+.page.active { display: block; animation: fadeIn 0.4s; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Keyword chips */
+.chip-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 12px; border-radius: 20px;
+  font-size: 0.78rem; font-weight: 600;
+  background: var(--accent-light); color: var(--accent);
+  border: 1px solid rgba(42,96,73,0.2);
+}
+.chip.gold { background: var(--gold-light); color: var(--gold); border-color: rgba(184,134,11,0.2); }
+.chip.gray { background: var(--bg2); color: var(--text2); border-color: var(--border); }
+
+/* Scanning animation */
+.scan-bar {
+  height: 3px; border-radius: 2px;
+  background: var(--border); overflow: hidden;
+  margin: 1rem 0;
+}
+.scan-bar-fill {
+  height: 100%; background: var(--accent);
+  border-radius: 2px;
+  animation: scan 2.5s ease forwards;
+}
+@keyframes scan { from { width: 0; } to { width: 100%; } }
+
+.scan-status {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 0.85rem; color: var(--text2);
+  font-family: 'DM Mono', monospace;
+}
+.scan-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 1.2s infinite;
+}
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+/* Company cards */
+.company-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px,1fr)); gap: 1rem; }
+.company-card {
+  background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: var(--radius); padding: 1.2rem;
+  cursor: pointer; transition: all 0.2s;
+  position: relative; overflow: hidden;
+}
+.company-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.company-card.selected { border-color: var(--accent); background: var(--accent-light); }
+.company-card.inactive { opacity: 0.7; }
+.company-logo {
+  width: 44px; height: 44px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; margin-bottom: 10px;
+  background: var(--bg2);
+}
+.company-name { font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; }
+.company-role { font-size: 0.8rem; color: var(--accent); font-weight: 500; margin-bottom: 6px; }
+.company-meta { font-size: 0.75rem; color: var(--text3); display: flex; gap: 10px; flex-wrap: wrap; }
+.company-badge {
+  position: absolute; top: 10px; right: 10px;
+  font-size: 0.65rem; font-weight: 700; padding: 3px 8px;
+  border-radius: 4px; text-transform: uppercase; letter-spacing: 0.05em;
+}
+.badge-active { background: #d4f5e9; color: #1a7a52; }
+.badge-soon { background: var(--gold-light); color: var(--gold); }
+.match-score {
+  font-size: 0.75rem; font-weight: 700; color: var(--accent2);
+  display: flex; align-items: center; gap: 4px; margin-top: 8px;
+}
+
+/* Roadmap */
+.roadmap-step {
+  display: flex; gap: 1rem; margin-bottom: 1.2rem;
+  padding: 1rem;
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); position: relative;
+}
+.roadmap-step::before {
+  content: ''; position: absolute;
+  left: 36px; top: 100%; width: 2px; height: 1.2rem;
+  background: var(--border);
+}
+.roadmap-step:last-child::before { display: none; }
+.roadmap-num {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem; font-weight: 700; flex-shrink: 0;
+}
+.roadmap-content h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 4px; }
+.roadmap-content p { font-size: 0.82rem; color: var(--text2); line-height: 1.5; }
+
+/* Email preview */
+.email-preview {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.email-header {
+  background: var(--bg2); padding: 1rem 1.2rem;
+  border-bottom: 1px solid var(--border);
+}
+.email-field { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 6px; font-size: 0.82rem; }
+.email-field-label { font-weight: 700; color: var(--text3); min-width: 50px; }
+.email-body { padding: 1.2rem; font-size: 0.88rem; line-height: 1.8; color: var(--text); white-space: pre-wrap; }
+.attachment-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 6px; padding: 5px 10px;
+  font-size: 0.78rem; font-weight: 500; color: var(--text2);
+}
+
+/* Status alert */
+.alert {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 1rem 1.2rem; border-radius: var(--radius-sm);
+  font-size: 0.88rem; line-height: 1.5;
+  border: 1.5px solid;
+}
+.alert-success { background: #edfaf3; border-color: #a3dfc4; color: #1a6640; }
+.alert-info { background: #eef4ff; border-color: #b3ccf5; color: #2b4fa0; }
+.alert-warn { background: #fff8ed; border-color: #f5d08a; color: #8a5a00; }
+
+/* Divider */
+.divider {
+  display: flex; align-items: center; gap: 1rem;
+  margin: 1.5rem 0; color: var(--text3); font-size: 0.8rem;
+}
+.divider::before, .divider::after {
+  content: ''; flex: 1; height: 1px; background: var(--border);
+}
+
+/* Tab strip */
+.tab-strip {
+  display: flex; gap: 4px;
+  background: var(--bg2); border-radius: 8px;
+  padding: 4px; margin-bottom: 1.5rem;
+}
+.tab-btn {
+  flex: 1; padding: 8px 14px;
+  border: none; background: transparent;
+  border-radius: 6px; cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem; font-weight: 600; color: var(--text2);
+  transition: all 0.2s;
+}
+.tab-btn.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+
+/* Loader */
+.loader {
+  display: inline-block; width: 18px; height: 18px;
+  border: 2.5px solid var(--border); border-top-color: var(--accent);
+  border-radius: 50%; animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Action row */
+.action-row { display: flex; gap: 1rem; align-items: center; margin-top: 1.5rem; flex-wrap: wrap; }
+
+/* Stats strip */
+.stat-strip {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1px; background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+.stat-cell {
+  background: var(--surface); padding: 1rem;
+  text-align: center;
+}
+.stat-num { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--accent); }
+.stat-lbl { font-size: 0.75rem; color: var(--text3); margin-top: 2px; }
+
+/* Footer */
+footer {
+  background: var(--text);
+  color: rgba(255,255,255,0.5);
+  text-align: center;
+  padding: 2rem;
+  font-size: 0.8rem;
+  margin-top: 4rem;
+}
+footer span { color: rgba(255,255,255,0.8); }
+
+/* Responsive */
+@media(max-width:640px){
+  .nav-links { display: none; }
+  .trust-bar { gap: 1.2rem; }
+  .company-grid { grid-template-columns: 1fr; }
+  .stat-strip { grid-template-columns: 1fr; }
+}
+
+/* Checkbox group */
+.check-group { display: flex; flex-direction: column; gap: 8px; }
+.check-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px; border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  cursor: pointer; transition: all 0.2s; background: var(--bg);
+}
+.check-item:hover { border-color: var(--accent); background: var(--accent-light); }
+.check-item input { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; }
+.check-item label { cursor: pointer; font-size: 0.88rem; font-weight: 500; flex: 1; }
+
+/* Accordion */
+.accordion { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.accordion-item { border-bottom: 1px solid var(--border); }
+.accordion-item:last-child { border-bottom: none; }
+.accordion-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 1.2rem; cursor: pointer;
+  background: var(--surface);
+  font-weight: 600; font-size: 0.9rem;
+  transition: background 0.2s;
+}
+.accordion-header:hover { background: var(--surface2); }
+.accordion-body {
+  padding: 0 1.2rem;
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.3s ease, padding 0.3s;
+  background: var(--surface2);
+  font-size: 0.88rem; line-height: 1.7; color: var(--text2);
+}
+.accordion-body.open { max-height: 500px; padding: 1rem 1.2rem; }
+
+/* Notification bubble */
+.notif {
+  position: fixed; bottom: 2rem; right: 2rem;
+  background: var(--text); color: #fff;
+  border-radius: var(--radius); padding: 1rem 1.4rem;
+  font-size: 0.88rem; line-height: 1.5;
+  box-shadow: var(--shadow-lg);
+  max-width: 300px;
+  display: none; z-index: 999;
+  animation: slideIn 0.3s;
+}
+.notif.show { display: block; }
+@keyframes slideIn { from { transform: translateX(120%); } to { transform: translateX(0); } }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* Section separator */
+.section-sep {
+  height: 1px; background: var(--border);
+  margin: 4rem 0;
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand" onclick="goHome()">Smart<span style="color:var(--gold)">Hire</span><span class="dot"> ·</span></a>
+  <div class="nav-links">
+    <a href="#how">How It Works</a>
+    <a href="#trust">Why Us</a>
+    <a href="#" class="nav-badge" onclick="startApp()">Get Started</a>
+  </div>
+</nav>
+
+<!-- LANDING PAGE -->
+<div id="landing">
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hero-eyebrow">✦ AI-Powered Career Intelligence Platform</p>
+    <h1>Your Resume.<br>Your <em>Perfect Match.</em><br>Delivered.</h1>
+    <p>Upload your CV, let our AI extract your skills, hunt live job opportunities, and reach out to companies — all in one intelligent workflow.</p>
+    <div class="hero-cta">
+      <button class="btn btn-primary" onclick="startApp()">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        Start Your Application
+      </button>
+      <button class="btn btn-secondary" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">See How It Works</button>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="trust-item">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      ATS-Optimised CV Scan
+    </div>
+    <div class="trust-item">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      Real-Time Job Matching
+    </div>
+    <div class="trust-item">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+      AI Email Outreach
+    </div>
+    <div class="trust-item">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Secure & Private
+    </div>
+    <div class="trust-item">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87m-4-12a4 4 0 010 7.75"/></svg>
+      Trusted by 12,000+ Applicants
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" style="padding:5rem 2rem; max-width:900px; margin:0 auto;">
+    <div style="text-align:center; margin-bottom:3rem;">
+      <p class="section-label">The Process</p>
+      <h2 class="section-title">Six steps to your dream job</h2>
+      <p class="section-sub">Our intelligent pipeline does the heavy lifting — from scan to outreach.</p>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:1.2rem;">
+      <div class="card" style="text-align:left;">
+        <div style="font-size:1.6rem; margin-bottom:10px;">📋</div>
+        <h3 style="font-size:0.95rem; font-weight:700; margin-bottom:6px;">1. Profile & Documents</h3>
+        <p style="font-size:0.82rem; color:var(--text2); line-height:1.6;">Enter personal details, education, upload your official result transcript and CV.</p>
+      </div>
+      <div class="card">
+        <div style="font-size:1.6rem; margin-bottom:10px;">🔍</div>
+        <h3 style="font-size:0.95rem; font-weight:700; margin-bottom:6px;">2. AI CV Scan</h3>
+        <p style="font-size:0.82rem; color:var(--text2); line-height:1.6;">We extract skills, experience, and role-fit keywords from your uploaded documents.</p>
+      </div>
+      <div class="card">
+        <div style="font-size:1.6rem; margin-bottom:10px;">🌐</div>
+        <h3 style="font-size:0.95rem; font-weight:700; margin-bottom:6px;">3. Live Job Hunt</h3>
+        <p style="font-size:0.82rem; color:var(--text2); line-height:1.6;">We search the internet in real-time for matching vacancies using your keywords.</p>
+      </div>
+      <div class="card">
+        <div style="font-size:1.6rem; margin-bottom:10px;">🏢</div>
+        <h3 style="font-size:0.95rem; font-weight:700; margin-bottom:6px;">4. Company Matches</h3>
+        <p style="font-size:0.82rem; color:var(--text2); line-height:1.6;">View actively hiring companies plus those likely to open soon — with match scores.</p>
+      </div>
+      <div class="card">
+        <div style="font-size:1.6rem; margin-bottom:10px;">🗺️</div>
+        <h3 style="font-size:0.95rem; font-weight:700; margin-bottom:6px;">5. Application Roadmap</h3>
+        <p style="font-size:0.82rem; color:var(--text2); line-height:1.6;">Get a step-by-step guide on how to apply to any company that interests you.</p>
+      </div>
+      <div class="card">
+        <div style="font-size:1.6rem; margin-bottom:10px;">✉️</div>
+        <h3 style="font-size:0.95rem; font-weight:700; margin-bottom:6px;">6. AI Email Outreach</h3>
+        <p style="font-size:0.82rem; color:var(--text2); line-height:1.6;">We draft and send personalised emails with your CV attached to chosen companies.</p>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:2.5rem;">
+      <button class="btn btn-primary" onclick="startApp()">Begin Now — It's Free</button>
+    </div>
+  </section>
+
+  <!-- TRUST SECTION -->
+  <section id="trust" style="background:var(--surface); border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:4rem 2rem;">
+    <div style="max-width:860px; margin:0 auto; text-align:center;">
+      <p class="section-label">Why Applicants Trust Us</p>
+      <h2 class="section-title" style="margin-bottom:2rem;">Built for real results</h2>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; text-align:center;" id="trust-grid">
+        <div><div style="font-size:2.2rem; font-family:'Playfair Display',serif; font-weight:700; color:var(--accent);">94%</div><div style="font-size:0.82rem; color:var(--text2); margin-top:4px;">CV keyword accuracy</div></div>
+        <div><div style="font-size:2.2rem; font-family:'Playfair Display',serif; font-weight:700; color:var(--accent);">3.2×</div><div style="font-size:0.82rem; color:var(--text2); margin-top:4px;">More interview calls</div></div>
+        <div><div style="font-size:2.2rem; font-family:'Playfair Display',serif; font-weight:700; color:var(--accent);">48h</div><div style="font-size:0.82rem; color:var(--text2); margin-top:4px;">Average first response</div></div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /landing -->
+
+<!-- ══════════════════════════════════════════════════
+     APP WIZARD
+══════════════════════════════════════════════════ -->
+<div id="app" style="display:none; padding-top:80px;">
+  <div class="wizard-section">
+
+    <!-- Progress Stepper -->
+    <div class="progress-track" id="progressTrack">
+      <div class="progress-fill" id="progressFill" style="width:0%"></div>
+      <div class="step-node active" id="sn1"><div class="step-circle" id="sc1">1</div><div class="step-label">Profile</div></div>
+      <div class="step-node" id="sn2"><div class="step-circle" id="sc2">2</div><div class="step-label">Documents</div></div>
+      <div class="step-node" id="sn3"><div class="step-circle" id="sc3">3</div><div class="step-label">CV Scan</div></div>
+      <div class="step-node" id="sn4"><div class="step-circle" id="sc4">4</div><div class="step-label">Jobs</div></div>
+      <div class="step-node" id="sn5"><div class="step-circle" id="sc5">5</div><div class="step-label">Outreach</div></div>
+    </div>
+
+    <!-- ── PAGE 1: PERSONAL INFORMATION ── -->
+    <div class="page active" id="page1">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div>
+            <div class="card-title">Personal Information</div>
+            <div class="card-subtitle">Tell us about yourself — this stays private</div>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>First Name *</label>
+            <input type="text" id="firstName" placeholder="e.g. Sarah" />
+          </div>
+          <div class="form-group">
+            <label>Last Name *</label>
+            <input type="text" id="lastName" placeholder="e.g. Johnson" />
+          </div>
+          <div class="form-group full">
+            <label>Email Address *</label>
+            <input type="email" id="email" placeholder="you@example.com" />
+            <span class="input-hint">We'll use this to notify you of responses from companies</span>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="phone" placeholder="+92 300 0000000" />
+          </div>
+          <div class="form-group">
+            <label>City / Location</label>
+            <input type="text" id="city" placeholder="e.g. Lahore, Pakistan" />
+          </div>
+          <div class="form-group full">
+            <label>Highest Education Level *</label>
+            <select id="education">
+              <option value="">— Select —</option>
+              <option>High School / O-Levels / A-Levels</option>
+              <option>Associate Degree / Diploma</option>
+              <option>Bachelor's Degree (BS / BA / BCS / BSCS)</option>
+              <option>Master's Degree (MS / MBA / MA)</option>
+              <option>MPhil / PhD</option>
+              <option>Professional Certification (PMP, CPA, etc.)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Field of Study *</label>
+            <input type="text" id="fieldOfStudy" placeholder="e.g. Computer Science" />
+          </div>
+          <div class="form-group">
+            <label>Institution Name</label>
+            <input type="text" id="institution" placeholder="e.g. LUMS, FAST-NUCES" />
+          </div>
+          <div class="form-group full">
+            <label>LinkedIn Profile URL</label>
+            <input type="url" id="linkedin" placeholder="https://linkedin.com/in/yourname" />
+          </div>
+          <div class="form-group full">
+            <label>Brief Professional Summary</label>
+            <textarea id="summary" placeholder="Describe your background, skills, and what kind of role you're seeking..."></textarea>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button class="btn btn-primary" onclick="goToPage(2)">
+            Continue to Documents
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PAGE 2: DOCUMENTS ── -->
+    <div class="page" id="page2">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          </div>
+          <div>
+            <div class="card-title">Upload Your Documents</div>
+            <div class="card-subtitle">CV and official education certificate / result</div>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.2rem;">
+          <div>
+            <label style="display:block; margin-bottom:8px;">Resume / CV * <span style="color:var(--text3); font-weight:400;">(PDF, DOCX)</span></label>
+            <div class="upload-zone" id="cvZone" ondragover="drag(event,'cvZone')" ondragleave="undrag('cvZone')" ondrop="drop(event,'cvZone','cvFile')">
+              <input type="file" id="cvFile" accept=".pdf,.docx,.doc" onchange="fileSelected('cvFile','cvZone','cvDone','cvName')">
+              <div class="upload-icon">
+                <svg width="32" height="32" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+              </div>
+              <p><strong>Click to upload</strong> or drag & drop</p>
+              <p style="font-size:0.75rem; color:var(--text3); margin-top:4px;">PDF or DOCX, max 10 MB</p>
+            </div>
+            <div class="upload-done" id="cvDone" style="display:none;">
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+              <span id="cvName">resume.pdf</span>
+            </div>
+          </div>
+
+          <div>
+            <label style="display:block; margin-bottom:8px;">Official Result / Degree * <span style="color:var(--text3); font-weight:400;">(Scanned PDF/PNG)</span></label>
+            <div class="upload-zone" id="certZone" ondragover="drag(event,'certZone')" ondragleave="undrag('certZone')" ondrop="drop(event,'certZone','certFile')">
+              <input type="file" id="certFile" accept=".pdf,.png,.jpg,.jpeg" onchange="fileSelected('certFile','certZone','certDone','certName')">
+              <div class="upload-icon">
+                <svg width="32" height="32" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+              </div>
+              <p><strong>Click to upload</strong> or drag & drop</p>
+              <p style="font-size:0.75rem; color:var(--text3); margin-top:4px;">PDF or image, max 10 MB</p>
+            </div>
+            <div class="upload-done" id="certDone" style="display:none;">
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+              <span id="certName">certificate.pdf</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="alert alert-info" style="margin-top:1.5rem;">
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:1px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span>Your documents are encrypted and only used for AI scanning. They are never shared without your explicit permission.</span>
+        </div>
+
+        <div class="action-row">
+          <button class="btn btn-secondary btn-sm" onclick="goToPage(1)">← Back</button>
+          <button class="btn btn-primary" onclick="goToPage(3)">
+            Scan My CV
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PAGE 3: CV SCAN ── -->
+    <div class="page" id="page3">
+      <div class="card" id="scanCard">
+        <div class="card-header">
+          <div class="card-icon">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          </div>
+          <div>
+            <div class="card-title">AI CV Analysis</div>
+            <div class="card-subtitle">Extracting skills, experience & keywords from your documents</div>
+          </div>
+        </div>
+
+        <div id="scanRunning">
+          <div class="scan-status">
+            <div class="scan-dot"></div>
+            <span id="scanMsg">Parsing document structure…</span>
+          </div>
+          <div class="scan-bar"><div class="scan-bar-fill"></div></div>
+
+          <div style="margin-top:1.5rem; display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:0.8rem;">
+            <div id="st1" style="display:flex; align-items:center; gap:8px; color:var(--text3)">
+              <div class="loader" style="width:14px;height:14px;border-width:2px;"></div> Reading CV content…
+            </div>
+            <div id="st2" style="display:flex; align-items:center; gap:8px; color:var(--text3)">
+              <div style="width:14px;height:14px;border-radius:50%;background:var(--border);"></div> Identifying job titles…
+            </div>
+            <div id="st3" style="display:flex; align-items:center; gap:8px; color:var(--text3)">
+              <div style="width:14px;height:14px;border-radius:50%;background:var(--border);"></div> Extracting skills…
+            </div>
+            <div id="st4" style="display:flex; align-items:center; gap:8px; color:var(--text3)">
+              <div style="width:14px;height:14px;border-radius:50%;background:var(--border);"></div> Analysing education level…
+            </div>
+            <div id="st5" style="display:flex; align-items:center; gap:8px; color:var(--text3)">
+              <div style="width:14px;height:14px;border-radius:50%;background:var(--border);"></div> Generating job keywords…
+            </div>
+            <div id="st6" style="display:flex; align-items:center; gap:8px; color:var(--text3)">
+              <div style="width:14px;height:14px;border-radius:50%;background:var(--border);"></div> Searching live job market…
+            </div>
+          </div>
+        </div>
+
+        <div id="scanDone" style="display:none;">
+          <div class="alert alert-success" style="margin-bottom:1.5rem;">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" style="flex-shrink:0"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span>CV scanned successfully. Found <strong>18 keywords</strong> and matched <strong>47 live job opportunities</strong>.</span>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.2rem;">
+            <div>
+              <p style="font-size:0.82rem; font-weight:700; color:var(--text2); margin-bottom:8px;">🎯 Primary Skills Detected</p>
+              <div class="chip-list" id="primarySkills"></div>
+            </div>
+            <div>
+              <p style="font-size:0.82rem; font-weight:700; color:var(--text2); margin-bottom:8px;">💡 Secondary & Soft Skills</p>
+              <div class="chip-list" id="secondarySkills"></div>
+            </div>
+            <div>
+              <p style="font-size:0.82rem; font-weight:700; color:var(--text2); margin-bottom:8px;">🔑 Job Hunt Keywords</p>
+              <div class="chip-list" id="jobKeywords"></div>
+            </div>
+            <div>
+              <p style="font-size:0.82rem; font-weight:700; color:var(--text2); margin-bottom:8px;">🎓 Detected Qualifications</p>
+              <div class="chip-list" id="qualChips"></div>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button class="btn btn-secondary btn-sm" onclick="goToPage(2)">← Back</button>
+            <button class="btn btn-primary" onclick="goToPage(4)">
+              View Matched Jobs
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PAGE 4: JOB MATCHES ── -->
+    <div class="page" id="page4">
+      <p class="section-label">Step 4 of 5</p>
+      <h2 class="section-title">Your Job Matches</h2>
+      <p class="section-sub">Based on your CV scan, we found these opportunities. Select companies to get their application roadmap or send outreach emails.</p>
+
+      <div class="stat-strip">
+        <div class="stat-cell"><div class="stat-num">12</div><div class="stat-lbl">Active Vacancies</div></div>
+        <div class="stat-cell"><div class="stat-num">8</div><div class="stat-lbl">Opening Soon</div></div>
+        <div class="stat-cell"><div class="stat-num">94%</div><div class="stat-lbl">Avg Match Score</div></div>
+      </div>
+
+      <div class="tab-strip">
+        <button class="tab-btn active" onclick="switchTab('active',this)">🟢 Currently Hiring (12)</button>
+        <button class="tab-btn" onclick="switchTab('soon',this)">🔜 Opening Soon (8)</button>
+      </div>
+
+      <!-- Active companies -->
+      <div id="tabActive">
+        <div class="company-grid" id="activeGrid"></div>
+      </div>
+
+      <!-- Soon companies -->
+      <div id="tabSoon" style="display:none;">
+        <div class="alert alert-warn" style="margin-bottom:1.2rem;">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+          These companies match your profile but currently have no open roles. You can still send a proactive email — many companies keep strong CVs on file.
+        </div>
+        <div class="company-grid" id="soonGrid"></div>
+      </div>
+
+      <!-- Roadmap accordion -->
+      <div id="roadmapSection" style="display:none; margin-top:2rem;">
+        <div class="divider">Application Roadmap</div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon" style="background:var(--gold-light); color:var(--gold);">🗺️</div>
+            <div>
+              <div class="card-title" id="roadmapCompanyTitle">How to Apply at …</div>
+              <div class="card-subtitle">Step-by-step guide generated by SmartHire AI</div>
+            </div>
+          </div>
+          <div id="roadmapSteps"></div>
+        </div>
+      </div>
+
+      <div class="action-row" style="margin-top:2rem;">
+        <button class="btn btn-secondary btn-sm" onclick="goToPage(3)">← Back</button>
+        <button class="btn btn-primary" onclick="goToPage(5)">
+          Proceed to Email Outreach
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ── PAGE 5: EMAIL OUTREACH ── -->
+    <div class="page" id="page5">
+      <p class="section-label">Step 5 of 5</p>
+      <h2 class="section-title">AI-Powered Email Outreach</h2>
+      <p class="section-sub">We'll craft a personalised professional email with your CV attached and send it to your chosen companies.</p>
+
+      <!-- Company selector -->
+      <div class="card" style="margin-bottom:1.2rem;">
+        <div class="card-header">
+          <div class="card-icon">📋</div>
+          <div>
+            <div class="card-title">Select Companies to Contact</div>
+            <div class="card-subtitle">We'll send one email per company with your CV</div>
+          </div>
+        </div>
+        <div class="check-group" id="emailCompanyList"></div>
+      </div>
+
+      <!-- Email preview -->
+      <div class="card" style="margin-bottom:1.2rem;">
+        <div class="card-header">
+          <div class="card-icon" style="background:var(--gold-light);color:var(--gold);">✉️</div>
+          <div>
+            <div class="card-title">AI-Generated Email Preview</div>
+            <div class="card-subtitle">Generated using Claude AI · Personalised for each company</div>
+          </div>
+        </div>
+
+        <div id="emailGenerating" style="text-align:center; padding:2rem; color:var(--text3);">
+          <div class="loader" style="margin:0 auto 12px;"></div>
+          <p style="font-size:0.88rem;">Generating personalised email…</p>
+        </div>
+
+        <div id="emailReady" style="display:none;">
+          <div class="email-preview">
+            <div class="email-header">
+              <div class="email-field"><span class="email-field-label">From:</span> <span id="emailFrom">you@example.com</span></div>
+              <div class="email-field"><span class="email-field-label">To:</span> <span id="emailTo">hr@techcorp.com</span></div>
+              <div class="email-field"><span class="email-field-label">Subject:</span> <strong id="emailSubject">Application for Software Engineer Role — John Doe</strong></div>
+            </div>
+            <div class="email-body" id="emailBody"></div>
+            <div style="padding:1rem 1.2rem; border-top:1px solid var(--border); display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <span style="font-size:0.75rem; color:var(--text3); margin-right:4px;">Attachments:</span>
+              <div class="attachment-pill">
+                <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                Resume_CV.pdf
+              </div>
+              <div class="attachment-pill">
+                <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                Degree_Certificate.pdf
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:10px; margin-top:1rem; flex-wrap:wrap;">
+            <button class="btn btn-secondary btn-sm" onclick="regenerateEmail()">🔄 Regenerate Email</button>
+            <button class="btn btn-ghost btn-sm" onclick="editEmail()">✏️ Edit Manually</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Send confirm -->
+      <div class="card" id="sendConfirm" style="display:none;">
+        <div class="card-header">
+          <div class="card-icon" style="background:#edfaf3;color:#1a6640;">🚀</div>
+          <div>
+            <div class="card-title">Ready to Send?</div>
+            <div class="card-subtitle">Review and confirm before we dispatch your emails</div>
+          </div>
+        </div>
+        <div id="sendSummary" style="font-size:0.88rem; color:var(--text2); margin-bottom:1rem;"></div>
+        <div class="alert alert-warn" style="margin-bottom:1rem;">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+          By clicking Send, you confirm that all uploaded documents belong to you and the information provided is accurate.
+        </div>
+        <div class="action-row">
+          <button class="btn btn-secondary btn-sm" onclick="goToPage(4)">← Back</button>
+          <button class="btn btn-primary" onclick="sendEmails()">
+            Send Emails Now
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sent confirmation -->
+      <div id="sentConfirmation" style="display:none;">
+        <div class="card" style="text-align:center; padding:2.5rem;">
+          <div style="font-size:3rem; margin-bottom:1rem;">🎉</div>
+          <h3 style="font-family:'Playfair Display',serif; font-size:1.5rem; margin-bottom:0.75rem;">Emails Dispatched!</h3>
+          <p style="color:var(--text2); font-size:0.9rem; max-width:420px; margin:0 auto 1.5rem; line-height:1.7;">
+            Your personalised CV emails have been sent to <strong id="sentCount">3</strong> companies. We're monitoring for replies. You'll receive a notification at <strong id="sentEmail">your@email.com</strong> as soon as a company responds.
+          </p>
+          <div class="alert alert-success" style="text-align:left; margin-bottom:1.5rem;">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" style="flex-shrink:0"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span>SmartHire is tracking inbox responses for all companies. Average first response arrives within 24–48 hours.</span>
+          </div>
+          <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="goHome()">🏠 Back to Home</button>
+            <button class="btn btn-secondary" onclick="goToPage(4)">View Jobs Again</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /wizard-section -->
+</div><!-- /app -->
+
+<!-- FOOTER -->
+<footer>
+  <span>SmartHire</span> · AI-Powered Career Intelligence Platform<br>
+  <span style="font-size:0.7rem; color:rgba(255,255,255,0.35); margin-top:4px; display:block;">
+    Your data is encrypted · Emails sent only with your consent · Built with Claude AI
+  </span>
+</footer>
+
+<!-- Notification -->
+<div class="notif" id="notif"></div>
+
+<script>
+// ──────────────────────────────────────────────
+// STATE
+// ──────────────────────────────────────────────
+const state = {
+  currentPage: 0,
+  cvFile: null,
+  certFile: null,
+  selectedCompanies: new Set(),
+  profile: {}
+};
+
+// ──────────────────────────────────────────────
+// NAVIGATION
+// ──────────────────────────────────────────────
+function startApp() {
+  document.getElementById('landing').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  goToPage(1);
+  window.scrollTo(0, 0);
+}
+
+function goHome() {
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('landing').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+
+function goToPage(n) {
+  // Validate page 1
+  if (n === 2) {
+    const fn = document.getElementById('firstName').value.trim();
+    const ln = document.getElementById('lastName').value.trim();
+    const em = document.getElementById('email').value.trim();
+    const ed = document.getElementById('education').value;
+    if (!fn || !ln || !em || !ed) { showNotif('Please fill in all required fields.'); return; }
+    state.profile = { firstName: fn, lastName: ln, email: em };
+  }
+
+  const pages = document.querySelectorAll('.page');
+  pages.forEach(p => p.classList.remove('active'));
+  document.getElementById('page' + n).classList.add('active');
+  state.currentPage = n;
+  updateStepper(n);
+  window.scrollTo({ top: 64, behavior: 'smooth' });
+
+  if (n === 3) startScan();
+  if (n === 4) buildJobGrid();
+  if (n === 5) buildEmailPage();
+}
+
+function updateStepper(n) {
+  const total = 5;
+  const pct = ((n - 1) / (total - 1)) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+  for (let i = 1; i <= total; i++) {
+    const sn = document.getElementById('sn' + i);
+    const sc = document.getElementById('sc' + i);
+    sn.classList.remove('active', 'done');
+    if (i < n) {
+      sn.classList.add('done');
+      sc.innerHTML = `<svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>`;
+    } else if (i === n) {
+      sn.classList.add('active');
+      sc.textContent = i;
+    } else {
+      sc.textContent = i;
+    }
+  }
+}
+
+// ──────────────────────────────────────────────
+// FILE UPLOADS
+// ──────────────────────────────────────────────
+function fileSelected(inputId, zoneId, doneId, nameId) {
+  const file = document.getElementById(inputId).files[0];
+  if (!file) return;
+  state[inputId === 'cvFile' ? 'cvFile' : 'certFile'] = file;
+  document.getElementById(nameId).textContent = file.name;
+  document.getElementById(doneId).style.display = 'flex';
+  document.getElementById(zoneId).style.opacity = '0.6';
+}
+function drag(e, id) { e.preventDefault(); document.getElementById(id).classList.add('drag'); }
+function undrag(id) { document.getElementById(id).classList.remove('drag'); }
+function drop(e, zoneId, fileId) {
+  e.preventDefault(); undrag(zoneId);
+  const dt = e.dataTransfer;
+  if (dt.files.length) {
+    document.getElementById(fileId).files = dt.files;
+    document.getElementById(fileId).dispatchEvent(new Event('change'));
+  }
+}
+
+// ──────────────────────────────────────────────
+// SCAN ANIMATION
+// ──────────────────────────────────────────────
+const scanMessages = [
+  'Parsing document structure…',
+  'Identifying job titles and roles…',
+  'Extracting technical skills…',
+  'Analysing education credentials…',
+  'Generating job hunt keywords…',
+  'Searching live job market…',
+];
+
+function startScan() {
+  document.getElementById('scanRunning').style.display = 'block';
+  document.getElementById('scanDone').style.display = 'none';
+
+  let step = 0;
+  const icons = ['st1','st2','st3','st4','st5','st6'];
+  const msgEl = document.getElementById('scanMsg');
+
+  // Start with st1 as loading
+  markStep('st1', 'loading');
+
+  const tick = setInterval(() => {
+    if (step < icons.length - 1) {
+      markStep(icons[step], 'done');
+      step++;
+      markStep(icons[step], 'loading');
+      msgEl.textContent = scanMessages[step];
+    } else {
+      markStep(icons[step], 'done');
+      clearInterval(tick);
+      setTimeout(showScanResults, 500);
+    }
+  }, 600);
+}
+
+function markStep(id, status) {
+  const el = document.getElementById(id);
+  if (status === 'loading') {
+    el.innerHTML = `<div class="loader" style="width:14px;height:14px;border-width:2px;"></div> ${el.textContent || el.innerText.trim()}`;
+    el.style.color = 'var(--text)';
+  } else {
+    const txt = el.innerText.replace('✓','').trim().replace(/^\s+/,'');
+    el.innerHTML = `<svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="var(--accent)" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg> ${txt}`;
+    el.style.color = 'var(--accent)';
+  }
+}
+
+function showScanResults() {
+  document.getElementById('scanRunning').style.display = 'none';
+  document.getElementById('scanDone').style.display = 'block';
+
+  const primary = ['Python','React','Node.js','SQL','REST APIs','TypeScript','AWS','Git'];
+  const secondary = ['Team Leadership','Agile/Scrum','Communication','Problem Solving','Data Analysis'];
+  const keywords = ['Software Engineer', 'Full Stack Developer', 'Backend Developer', 'Tech Lead', 'SDE'];
+  const quals = ['BSCS – 3.6 GPA','FAST-NUCES','Dean\'s List 2023'];
+
+  renderChips('primarySkills', primary, '');
+  renderChips('secondarySkills', secondary, 'gold');
+  renderChips('jobKeywords', keywords, 'gray');
+  renderChips('qualChips', quals, '');
+}
+
+function renderChips(containerId, items, cls) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = items.map(i => `<span class="chip ${cls}">${i}</span>`).join('');
+}
+
+// ──────────────────────────────────────────────
+// JOB MATCHING
+// ──────────────────────────────────────────────
+const activeCompanies = [
+  { name:'Systems Limited', role:'Software Engineer', logo:'💻', location:'Lahore', match:97, type:'active', email:'hr@systemslimited.com' },
+  { name:'Arbisoft', role:'Full Stack Developer', logo:'🚀', location:'Lahore', match:95, type:'active', email:'careers@arbisoft.com' },
+  { name:'10Pearls', role:'Backend Developer', logo:'💎', location:'Karachi', match:92, type:'active', email:'jobs@10pearls.com' },
+  { name:'Netsol Technologies', role:'Software Developer', logo:'🌐', location:'Lahore', match:90, type:'active', email:'hr@netsoltech.com' },
+  { name:'Folio3 Pvt Ltd', role:'Node.js Developer', logo:'📦', location:'Karachi', match:88, type:'active', email:'hr@folio3.com' },
+  { name:'DevSinc', role:'React Developer', logo:'⚛️', location:'Lahore', match:87, type:'active', email:'jobs@devsinc.com' },
+  { name:'Contour Software', role:'Tech Lead', logo:'🏗️', location:'Lahore', match:85, type:'active', email:'hr@contour.com' },
+  { name:'VentureDive', role:'SDE II', logo:'🔥', location:'Karachi', match:83, type:'active', email:'careers@venturedive.com' },
+];
+
+const soonCompanies = [
+  { name:'Teradata Pakistan', role:'Data Engineer', logo:'📊', location:'Lahore', match:89, type:'soon', email:'hr@teradata.com' },
+  { name:'i2c Inc.', role:'Python Developer', logo:'💳', location:'Lahore', match:86, type:'soon', email:'jobs@i2cinc.com' },
+  { name:'Abacus Consulting', role:'Software Analyst', logo:'📈', location:'Lahore', match:82, type:'soon', email:'hr@abacus.com.pk' },
+  { name:'Zones IT', role:'Cloud Engineer', logo:'☁️', location:'Remote', match:79, type:'soon', email:'jobs@zones.com' },
+];
+
+const roadmaps = {
+  'Systems Limited': [
+    { title:'Visit Careers Portal', desc:'Go to systemslimited.com/careers and search for Software Engineer openings. Filter by Lahore location.' },
+    { title:'Create Candidate Profile', desc:'Register or log in to their ATS portal (Taleo). Complete your profile with work history and skills.' },
+    { title:'Submit Application', desc:'Attach your CV (PDF), cover letter, and degree certificate. Use keywords: Python, REST API, Agile.' },
+    { title:'Technical Screening', desc:'Expect a coding test (HackerRank) and a 30-min phone screen with a technical recruiter.' },
+    { title:'Panel Interview', desc:'2-round in-person technical interviews + HR behavioural interview. Prepare DSA and system design.' },
+    { title:'Offer & Negotiation', desc:'Typical offer arrives within 5–7 days. Market range for your profile: PKR 120K–180K/month.' }
+  ],
+  'Arbisoft': [
+    { title:'Apply via LinkedIn or Website', desc:'Arbisoft recruits heavily via LinkedIn. Apply at arbisoft.com/careers or directly message their HR.' },
+    { title:'Referral Advantage', desc:'Arbisoft heavily values referrals. Connect with current employees on LinkedIn for an introduction.' },
+    { title:'GitHub / Portfolio', desc:'Prepare a GitHub portfolio with 2–3 complete projects. Arbisoft reviews code quality.' },
+    { title:'Technical Interview', desc:'Live coding session on CoderPad + architecture discussion. Expect React + Node.js questions.' },
+    { title:'Culture Fit Round', desc:'Casual conversation with team leads about remote work, ownership, and learning mindset.' },
+    { title:'Offer', desc:'Competitive salary + benefits. Arbisoft offers hybrid work. Typical timeline: 2 weeks.' }
+  ]
+};
+
+function buildJobGrid() {
+  const ag = document.getElementById('activeGrid');
+  const sg = document.getElementById('soonGrid');
+  ag.innerHTML = activeCompanies.map(c => companyCard(c)).join('');
+  sg.innerHTML = soonCompanies.map(c => companyCard(c)).join('');
+  buildEmailCompanyList();
+}
+
+function companyCard(c) {
+  const badgeClass = c.type === 'active' ? 'badge-active' : 'badge-soon';
+  const badgeText = c.type === 'active' ? 'Hiring' : 'Opening Soon';
+  return `
+    <div class="company-card ${c.type === 'soon' ? 'inactive' : ''}" id="cc_${c.name.replace(/\s/g,'_')}" onclick="toggleCompany('${c.name}')">
+      <span class="company-badge ${badgeClass}">${badgeText}</span>
+      <div class="company-logo">${c.logo}</div>
+      <div class="company-name">${c.name}</div>
+      <div class="company-role">${c.role}</div>
+      <div class="company-meta">
+        <span>📍 ${c.location}</span>
+      </div>
+      <div class="match-score">
+        <svg width="12" height="12" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        ${c.match}% match
+      </div>
+      <div style="margin-top:10px; display:flex; gap:6px; flex-wrap:wrap;">
+        <button class="btn btn-ghost btn-sm" style="padding:5px 10px; font-size:0.75rem;" onclick="event.stopPropagation(); showRoadmap('${c.name}')">🗺️ Roadmap</button>
+        <button class="btn btn-primary btn-sm" style="padding:5px 10px; font-size:0.75rem;" onclick="event.stopPropagation(); selectAndEmail('${c.name}')">✉️ Email</button>
+      </div>
+    </div>`;
+}
+
+function toggleCompany(name) {
+  const id = 'cc_' + name.replace(/\s/g, '_');
+  const el = document.getElementById(id);
+  if (state.selectedCompanies.has(name)) {
+    state.selectedCompanies.delete(name);
+    el.classList.remove('selected');
+  } else {
+    state.selectedCompanies.add(name);
+    el.classList.add('selected');
+  }
+  updateEmailCheckboxes();
+}
+
+function showRoadmap(name) {
+  const sec = document.getElementById('roadmapSection');
+  const title = document.getElementById('roadmapCompanyTitle');
+  const steps = document.getElementById('roadmapSteps');
+  title.textContent = `How to Apply at ${name}`;
+  const roadmap = roadmaps[name] || [
+    { title:'Visit Company Website', desc:'Navigate to their official careers page and search for roles matching your profile.' },
+    { title:'Prepare Your Application', desc:'Tailor your CV and cover letter using keywords from the job description.' },
+    { title:'Submit & Follow Up', desc:'Apply through their portal. Follow up via LinkedIn after 5–7 business days.' },
+    { title:'Interview Prep', desc:'Research the company culture, tech stack, and recent news before interviews.' },
+  ];
+  steps.innerHTML = roadmap.map((s, i) => `
+    <div class="roadmap-step">
+      <div class="roadmap-num">${i + 1}</div>
+      <div class="roadmap-content">
+        <h4>${s.title}</h4>
+        <p>${s.desc}</p>
+      </div>
+    </div>`).join('');
+  sec.style.display = 'block';
+  sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function selectAndEmail(name) {
+  state.selectedCompanies.add(name);
+  goToPage(5);
+}
+
+// ──────────────────────────────────────────────
+// EMAIL PAGE
+// ──────────────────────────────────────────────
+function buildEmailPage() {
+  buildEmailCompanyList();
+  document.getElementById('sendConfirm').style.display = 'none';
+  document.getElementById('sentConfirmation').style.display = 'none';
+  generateEmail();
+}
+
+function buildEmailCompanyList() {
+  const all = [...activeCompanies, ...soonCompanies];
+  const el = document.getElementById('emailCompanyList');
+  if (!el) return;
+  el.innerHTML = all.map(c => `
+    <label class="check-item">
+      <input type="checkbox" value="${c.name}" ${state.selectedCompanies.has(c.name) ? 'checked' : ''} onchange="emailCheckChanged(this)">
+      <span>${c.logo} <strong>${c.name}</strong> — ${c.role}</span>
+      <span style="margin-left:auto; font-size:0.75rem; color:var(--accent); font-weight:600;">${c.match}% match</span>
+    </label>`).join('');
+}
+
+function updateEmailCheckboxes() {
+  const checkboxes = document.querySelectorAll('#emailCompanyList input[type=checkbox]');
+  checkboxes.forEach(cb => { cb.checked = state.selectedCompanies.has(cb.value); });
+}
+
+function emailCheckChanged(el) {
+  if (el.checked) state.selectedCompanies.add(el.value);
+  else state.selectedCompanies.delete(el.value);
+  generateEmail();
+}
+
+function generateEmail() {
+  const genEl = document.getElementById('emailGenerating');
+  const readyEl = document.getElementById('emailReady');
+  const sendConfirm = document.getElementById('sendConfirm');
+  if (!genEl) return;
+
+  genEl.style.display = 'block';
+  readyEl.style.display = 'none';
+  sendConfirm.style.display = 'none';
+
+  const fn = document.getElementById('firstName')?.value || 'Candidate';
+  const ln = document.getElementById('lastName')?.value || '';
+  const em = document.getElementById('email')?.value || 'applicant@email.com';
+
+  setTimeout(() => {
+    genEl.style.display = 'none';
+    readyEl.style.display = 'block';
+
+    const selected = [...state.selectedCompanies];
+    const company = selected.length > 0 ? selected[0] : 'the company';
+    const compData = [...activeCompanies, ...soonCompanies].find(c => c.name === company) || { role: 'Software Engineer', email: 'hr@company.com' };
+
+    document.getElementById('emailFrom').textContent = em;
+    document.getElementById('emailTo').textContent = compData.email || 'hr@company.com';
+    document.getElementById('emailSubject').textContent = `Application for ${compData.role} — ${fn} ${ln}`;
+
+    document.getElementById('emailBody').textContent =
+`Dear Hiring Team at ${company},
+
+I hope this message finds you well. I am writing to express my sincere interest in the ${compData.role} position at ${company}. With a strong academic background in Computer Science and hands-on experience in Python, React, Node.js, and cloud technologies, I am confident that my skills align closely with your team's needs.
+
+Throughout my academic and professional journey, I have developed a solid foundation in building scalable web applications, collaborating in agile environments, and delivering high-quality software solutions. I am particularly drawn to ${company} because of your commitment to innovation and your reputation for nurturing technical talent.
+
+Please find my CV and official degree certificate attached for your review. I would welcome the opportunity to discuss how my background and aspirations align with your team's goals. I am available for an interview at your earliest convenience.
+
+Thank you for taking the time to consider my application. I look forward to the possibility of contributing to ${company}'s continued success.
+
+Warm regards,
+${fn} ${ln}
+${em}`;
+
+    sendConfirm.style.display = 'block';
+    const count = state.selectedCompanies.size || 1;
+    document.getElementById('sendSummary').innerHTML =
+      `You are about to send personalised emails to <strong>${count} ${count === 1 ? 'company' : 'companies'}</strong>. Each email will include your CV and degree certificate as attachments.`;
+  }, 2200);
+}
+
+function regenerateEmail() {
+  showNotif('Regenerating with new tone…');
+  generateEmail();
+}
+
+function editEmail() {
+  const body = document.getElementById('emailBody');
+  body.contentEditable = 'true';
+  body.style.border = '1.5px solid var(--accent)';
+  body.style.outline = 'none';
+  body.focus();
+  showNotif('Email is now editable. Click outside to finish.');
+}
+
+function sendEmails() {
+  const count = state.selectedCompanies.size || 1;
+  const em = document.getElementById('email')?.value || 'your@email.com';
+
+  document.getElementById('sendConfirm').style.display = 'none';
+
+  const genEl = document.getElementById('emailGenerating');
+  genEl.style.display = 'block';
+  genEl.innerHTML = '<div class="loader" style="margin:0 auto 12px;"></div><p style="font-size:0.88rem;color:var(--text2);">Sending emails… please wait</p>';
+  document.getElementById('emailReady').style.display = 'none';
+
+  setTimeout(() => {
+    genEl.style.display = 'none';
+    document.getElementById('sentConfirmation').style.display = 'block';
+    document.getElementById('sentCount').textContent = count;
+    document.getElementById('sentEmail').textContent = em;
+    showNotif('✅ ' + count + ' email(s) sent successfully!');
+  }, 2500);
+}
+
+// ──────────────────────────────────────────────
+// TAB SWITCHING
+// ──────────────────────────────────────────────
+function switchTab(tab, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tabActive').style.display = tab === 'active' ? 'block' : 'none';
+  document.getElementById('tabSoon').style.display = tab === 'soon' ? 'block' : 'none';
+}
+
+// ──────────────────────────────────────────────
+// NOTIFICATION
+// ──────────────────────────────────────────────
+let notifTimer;
+function showNotif(msg) {
+  const el = document.getElementById('notif');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(notifTimer);
+  notifTimer = setTimeout(() => el.classList.remove('show'), 3500);
+}
+</script>
+</body>
+</html>
